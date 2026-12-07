@@ -1,0 +1,2 @@
+# Only needed when you use MongoDB (MONGO_URI). Upstash Redis / Vercel need no packages at all.
+pymongo[srv]>=4.6,<5
