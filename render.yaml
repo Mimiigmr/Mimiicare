@@ -1,0 +1,36 @@
+# Render Blueprint: New + -> Blueprint -> pick this repo. Fill the 3 secrets it asks for, everything else has a default.
+services:
+  - type: web
+    name: mimii
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: BOT_TOKEN          # from @BotFather
+        sync: false
+      - key: MONGO_URI          # MongoDB Atlas free cluster (mongodb+srv://...)
+        sync: false
+      - key: LLM_API_KEYS       # Gemini keys from aistudio.google.com, comma separated (one key per Google Cloud project)
+        sync: false
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      - key: CRON_SECRET
+        generateValue: true
+      - key: LLM_BASE_URL
+        value: https://generativelanguage.googleapis.com/v1beta/openai
+      - key: LLM_MODELS
+        value: gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemma-4-31b-it
+      - key: BOT_NAME
+        value: Mimii
+      - key: BOT_GENDER
+        value: f
+      - key: DEFAULT_TZ
+        value: "330"
+      - key: FONT
+        value: smallcaps
