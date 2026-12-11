@@ -1,8 +1,0 @@
-{
-  "functions": {
-    "api/*.py": { "maxDuration": 60, "includeFiles": "fitbot/**" }
-  },
-  "headers": [
-    { "source": "/app/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
-  ]
-}
